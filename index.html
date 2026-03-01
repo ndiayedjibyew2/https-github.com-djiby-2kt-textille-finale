@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2KT-TEXTILLE | L'Élégance Africaine à Votre Portée</title>
+  <meta name="description" content="2KT-TEXTILLE - Boutique de tissus et vêtements africains au Sénégal. Wax, Bazin, Boubous. Paiement Wave & Orange Money. Livraison rapide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">2KT-TEXTILLE</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar d-none d-md-block">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <span>🇸🇳 Livraison partout au Sénégal | Dakar: 2 000 FCFA | Régions: 5 000 FCFA</span>
+      <div class="d-flex gap-3">
+        <a href="https://wa.me/221784609242" target="_blank">💬 +221 78 460 92 42</a>
+        <a href="#" onclick="showPage('account')">👤 Mon compte</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-main">
+  <div class="container">
+    <div class="navbar d-flex align-items-center justify-content-between gap-3 py-3">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#" onclick="showPage('home')">
+        <div class="brand-icon">2K</div>
+        <div>
+          <div class="brand-name">2KT-TEXTILLE</div>
+          <div class="brand-sub">Mode Africaine</div>
+        </div>
+      </a>
+      <ul class="nav d-none d-lg-flex align-items-center gap-1 mb-0 list-unstyled">
+        <li><a class="nav-link-main active" href="#" onclick="showPage('home')" data-page="home">Accueil</a></li>
+        <li><a class="nav-link-main" href="#" onclick="showPage('shop')" data-page="shop">Boutique</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link-main dropdown-toggle" href="#" data-bs-toggle="dropdown">Catégories</a>
+          <ul class="dropdown-menu border-0 shadow rounded-3" id="navDropdownCats" style="min-width:200px;padding:8px;"></ul>
+        </li>
+        <li><a class="nav-link-main" href="#" onclick="showPage('about')" data-page="about">À propos</a></li>
+        <li><a class="nav-link-main" href="#" onclick="showPage('contact')" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-form d-none d-md-flex">
+          <input type="text" id="searchInput" placeholder="Rechercher un tissu...">
+          <button onclick="onSearch({type:'click'})">🔍</button>
+        </div>
+        <button class="nav-icon-btn position-relative" onclick="showPage('wishlist')" title="Favoris">♡<span class="nav-badge wishlist-badge">0</span></button>
+        <button class="nav-icon-btn position-relative" onclick="toggleCart()" title="Panier">🛒<span class="nav-badge cart-badge">0</span></button>
+        <button class="nav-icon-btn d-none d-md-flex" onclick="showPage('account')" title="Mon compte">👤</button>
+        <button class="nav-icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">☰</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MENU MOBILE -->
+<div class="offcanvas offcanvas-start" id="mobileMenu" style="width:300px;">
+  <div class="offcanvas-header" style="background:var(--bleu-fonce);">
+    <span class="brand-name" style="color:#fff;font-size:20px;">2KT-TEXTILLE</span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <div class="p-3"><div class="search-form" style="width:100%;"><input type="text" id="searchInputMobile" placeholder="Rechercher..." style="width:100%;"><button onclick="onSearch({type:'click'})">🔍</button></div></div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item border-0 py-0"><a class="d-block py-3 px-3" href="#" data-bs-dismiss="offcanvas" onclick="showPage('home')">🏠 Accueil</a></li>
+      <li class="list-group-item border-0 py-0"><a class="d-block py-3 px-3" href="#" data-bs-dismiss="offcanvas" onclick="showPage('shop')">🛍️ Boutique</a></li>
+      <li class="list-group-item border-0 py-0"><a class="d-block py-3 px-3" href="#" data-bs-dismiss="offcanvas" onclick="showPage('wishlist')">♡ Favoris</a></li>
+      <li class="list-group-item border-0 py-0"><a class="d-block py-3 px-3" href="#" data-bs-dismiss="offcanvas" onclick="showPage('account')">👤 Mon Compte</a></li>
+      <li class="list-group-item border-0 py-0"><a class="d-block py-3 px-3" href="#" data-bs-dismiss="offcanvas" onclick="showPage('about')">ℹ️ À propos</a></li>
+      <li class="list-group-item border-0 py-0"><a class="d-block py-3 px-3" href="#" data-bs-dismiss="offcanvas" onclick="showPage('contact')">📞 Contact</a></li>
+    </ul>
+    <div class="p-3 mt-2">
+      <a href="https://wa.me/221784609242" class="btn-whatsapp text-decoration-none" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- CART OFFCANVAS -->
+<div class="offcanvas offcanvas-end offcanvas-cart" id="cartOffcanvas">
+  <div class="offcanvas-header cart-header-custom">
+    <h5 class="offcanvas-title text-white fw-700">🛒 Mon Panier</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-3" id="cartItems" style="overflow-y:auto;"></div>
+  <div class="p-3 border-top">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span class="fw-700 fs-5">Total</span>
+      <span class="fw-800 fs-5 text-blue" id="cartTotal">0 FCFA</span>
+    </div>
+    <button class="btn-2kt w-100 mb-2" onclick="goCheckout()">Finaliser la commande →</button>
+    <button class="btn-outline-2kt w-100" data-bs-dismiss="offcanvas">Continuer mes achats</button>
+  </div>
+</div>
+
+<!-- ===================== PAGES ===================== -->
+<main>
+
+<!-- ======= HOME ======= -->
+<div id="page-home" class="page-section">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 hero-content">
+          <div class="hero-tag">✦ Collection Sénégal 2025</div>
+          <h1>L'Élégance<br><span class="hero-accent">Africaine</span><br>Accessible</h1>
+          <p>Découvrez notre sélection de tissus Wax, Bazin et vêtements africains authentiques. Livrés rapidement partout au Sénégal.</p>
+          <div class="hero-btns">
+            <button class="btn-2kt" onclick="showPage('shop')">🛍️ Découvrir la boutique</button>
+            <a href="https://wa.me/221784609242" class="btn-outline-2kt" style="color:#fff;border-color:rgba(255,255,255,0.5);" target="_blank">💬 Nous contacter</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>500+</strong><span>Produits</span></div>
+            <div><strong>2 000+</strong><span>Clients</span></div>
+            <div><strong>98%</strong><span>Satisfaction</span></div>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block text-center position-relative">
+          <div class="hero-main-card d-inline-block">
+            <div class="hero-emoji">🧵</div>
+            <h3>Artisanat Africain</h3>
+            <p>Qualité & Authenticité</p>
+          </div>
+          <div class="floating-chip chip-promo">-30% 🔥</div>
+          <div class="floating-chip chip-rating">⭐ 4.9/5</div>
+          <div class="floating-chip chip-livraison">🚚 24h Dakar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" style="padding-bottom:20px;">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Nos Catégories</h2>
+        <div class="section-divider mx-auto"></div>
+        <p class="section-subtitle">Explorez notre large sélection de textiles africains</p>
+      </div>
+      <div class="row g-3" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRODUITS VEDETTES -->
+  <section class="section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+        <div><h2 class="section-title mb-1">Produits Vedettes 🌟</h2><div class="section-divider mb-0"></div></div>
+        <button class="btn-outline-2kt" onclick="showPage('shop')">Voir tout →</button>
+      </div>
+      <div class="row g-0" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="promo-section">
+    <div class="container text-center">
+      <h2 class="mb-2">Paiement Simple & Sécurisé 🔒</h2>
+      <p class="mb-4 opacity-75">Réglez facilement avec vos moyens de paiement préférés</p>
+      <div><span class="pay-badge pay-wave">💙 Wave</span><span class="pay-badge pay-orange">🟠 Orange Money</span><span class="pay-badge pay-ws">💬 WhatsApp</span></div>
+    </div>
+  </section>
+
+  <!-- NOUVELLES ARRIVALS -->
+  <section class="section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+        <div><h2 class="section-title mb-1">Nouvelles Arrivées ✨</h2><div class="section-divider mb-0"></div></div>
+      </div>
+      <div class="row g-0" id="newGrid"></div>
+    </div>
+  </section>
+
+  <!-- TEMOIGNAGES -->
+  <section class="section" style="background:var(--gris-50);">
+    <div class="container">
+      <div class="text-center mb-5"><h2 class="section-title">Ce que disent nos clients</h2><div class="section-divider mx-auto"></div></div>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="testimonial-card"><div style="color:var(--or);font-size:20px;">⭐⭐⭐⭐⭐</div><p class="mt-3">"Livraison très rapide et tissus d'une qualité exceptionnelle. Je commande régulièrement chez 2KT-TEXTILLE!"</p><strong class="text-dark-blue">— Fatou D., Dakar</strong></div></div>
+        <div class="col-md-4"><div class="testimonial-card"><div style="color:var(--or);font-size:20px;">⭐⭐⭐⭐⭐</div><p class="mt-3">"Paiement Wave super facile. Mon boubou est arrivé en 24h parfaitement emballé. Service excellent!"</p><strong class="text-dark-blue">— Moussa K., Thiès</strong></div></div>
+        <div class="col-md-4"><div class="testimonial-card"><div style="color:var(--or);font-size:20px;">⭐⭐⭐⭐⭐</div><p class="mt-3">"Meilleure boutique de textile africain en ligne! Prix compétitifs et vêtements 100% authentiques."</p><strong class="text-dark-blue">— Aminata S., Saint-Louis</strong></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section-sm" style="background:var(--bleu-ultra);border-top:1px solid var(--bleu-pale);">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-3 mb-md-0"><h4 class="fw-800 text-dark-blue mb-1">📧 Restez informé!</h4><p class="text-muted mb-0">Inscrivez-vous pour nos offres exclusives et nouveautés.</p></div>
+        <div class="col-md-6"><div class="d-flex gap-2"><input class="form-control-2kt flex-fill" type="email" id="newsletterEmail" placeholder="votre@email.com"><button class="btn-2kt" onclick="subscribeNewsletter()">S'inscrire</button></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======= SHOP ======= -->
+<div id="page-shop" class="page-section d-none">
+  <div class="shop-banner"><div class="container"><h1>Notre Boutique</h1><p class="mb-0 opacity-75">Toute la richesse du textile africain</p></div></div>
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <div class="filter-sidebar">
+          <div class="filter-title">📂 Catégories</div>
+          <div id="filterCats"></div>
+          <div class="divider"></div>
+          <div class="filter-title">💰 Prix (FCFA)</div>
+          <div class="mb-3">
+            <input type="range" class="form-range" id="priceMin" min="0" max="200000" value="0" step="1000">
+            <input type="range" class="form-range" id="priceMax" min="0" max="200000" value="200000" step="1000">
+            <div class="d-flex justify-content-between"><small id="priceMinLabel" class="text-muted">0 FCFA</small><small id="priceMaxLabel" class="text-muted">200 000 FCFA</small></div>
+          </div>
+          <div class="divider"></div>
+          <div class="filter-title">⭐ Note minimale</div>
+          <div class="d-flex flex-column gap-2">
+            <label class="filter-check"><input type="radio" name="rating" value="0" checked onchange="state.filtre.rating=0;loadShop()"> Tous</label>
+            <label class="filter-check"><input type="radio" name="rating" value="3" onchange="state.filtre.rating=3;loadShop()"> ⭐⭐⭐ et +</label>
+            <label class="filter-check"><input type="radio" name="rating" value="4" onchange="state.filtre.rating=4;loadShop()"> ⭐⭐⭐⭐ et +</label>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+          <span class="text-muted fw-500" id="productCount">Chargement...</span>
+          <select class="form-select w-auto" id="sortSelect">
+            <option value="default">Trier par défaut</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="rating">Mieux notés</option>
+            <option value="name">Nom A-Z</option>
+            <option value="newest">Plus récents</option>
+          </select>
+        </div>
+        <div class="row g-0" id="shopGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PRODUCT DETAIL ======= -->
+<div id="page-product" class="page-section d-none">
+  <div id="productDetailContent"></div>
+</div>
+
+<!-- ======= WISHLIST ======= -->
+<div id="page-wishlist" class="page-section d-none">
+  <div class="shop-banner"><div class="container"><h1>💖 Mes Favoris</h1></div></div>
+  <div class="container py-5"><div class="row g-0" id="wishlistGrid"></div></div>
+</div>
+
+<!-- ======= CHECKOUT ======= -->
+<div id="page-checkout" class="page-section d-none">
+  <div class="shop-banner"><div class="container"><h1>🛒 Finaliser la Commande</h1></div></div>
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="checkout-card">
+          <h5 class="d-flex align-items-center gap-2 mb-4"><span class="checkout-step-num">1</span> Informations personnelles</h5>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label-2kt">Prénom *</label><input class="form-control-2kt" id="firstName" placeholder="Votre prénom"></div>
+            <div class="col-md-6"><label class="form-label-2kt">Nom *</label><input class="form-control-2kt" id="lastName" placeholder="Votre nom"></div>
+            <div class="col-12"><label class="form-label-2kt">Email</label><input type="email" class="form-control-2kt" id="email" placeholder="votre@email.com"></div>
+            <div class="col-12"><label class="form-label-2kt">Téléphone (WhatsApp) *</label><input type="tel" class="form-control-2kt" id="phone" placeholder="+221 XX XXX XX XX"></div>
+          </div>
+        </div>
+        <div class="checkout-card">
+          <h5 class="d-flex align-items-center gap-2 mb-4"><span class="checkout-step-num">2</span> Adresse de livraison</h5>
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label-2kt">Adresse *</label><input class="form-control-2kt" id="address" placeholder="Rue, N° et quartier"></div>
+            <div class="col-md-6"><label class="form-label-2kt">Ville *</label><select class="form-control-2kt" id="city"><option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Ziguinchor</option><option>Kaolack</option><option>Mbour</option><option>Diourbel</option><option>Louga</option><option>Fatick</option><option>Tambacounda</option><option>Kolda</option><option>Kédougou</option></select></div>
+            <div class="col-md-6"><label class="form-label-2kt">Quartier</label><input class="form-control-2kt" id="district" placeholder="Ex: Médina, Plateau..."></div>
+            <div class="col-12"><label class="form-label-2kt">Notes livreur</label><textarea class="form-control-2kt" id="deliveryNotes" rows="3" placeholder="Point de repère..."></textarea></div>
+          </div>
+        </div>
+        <div class="checkout-card">
+          <h5 class="d-flex align-items-center gap-2 mb-4"><span class="checkout-step-num">3</span> Mode de paiement</h5>
+          <div class="d-flex flex-column gap-3">
+            <div class="payment-method-card" data-payment="wave" onclick="selectPayment('wave')">
+              <div class="pay-logo-box wave-logo">W</div>
+              <div class="flex-fill"><div class="fw-700">Wave</div><small class="text-muted">Paiement rapide via Wave</small></div>
+              <input type="radio" name="payment" value="wave">
+            </div>
+            <div class="payment-method-card" data-payment="orange_money" onclick="selectPayment('orange_money')">
+              <div class="pay-logo-box om-logo">OM</div>
+              <div class="flex-fill"><div class="fw-700">Orange Money</div><small class="text-muted">Paiement via Orange Money</small></div>
+              <input type="radio" name="payment" value="orange_money">
+            </div>
+          </div>
+          <div id="waveInstructions" class="payment-instructions mt-3" style="display:none;">
+            <h6>📲 Payer avec Wave</h6>
+            <ol>
+              <li>Ouvrez l'app <strong>Wave</strong></li>
+              <li>Appuyez sur <strong>"Envoyer de l'argent"</strong></li>
+              <li>Numéro: <span class="payment-number">+221 78 460 92 42</span></li>
+              <li>Montant exact de votre commande</li>
+              <li>Référence: votre nom + <strong>"2KT"</strong></li>
+              <li>Envoyez la capture sur WhatsApp</li>
+            </ol>
+          </div>
+          <div id="orangeInstructions" class="payment-instructions mt-3" style="display:none;border-left-color:var(--orange-om);">
+            <h6>📱 Payer avec Orange Money</h6>
+            <ol>
+              <li>Composez <strong>#144#</strong> sur Orange</li>
+              <li>Sélectionnez <strong>"Transfert d'argent"</strong></li>
+              <li>Numéro: <span class="payment-number" style="color:var(--orange-om)">+221 78 460 92 42</span></li>
+              <li>Montant exact de votre commande</li>
+              <li>Confirmez avec votre <strong>PIN</strong></li>
+              <li>Envoyez la confirmation sur WhatsApp</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="order-summary-card">
+          <h5 class="fw-800 text-dark-blue mb-4">📦 Récapitulatif commande</h5>
+          <div id="orderItems"></div>
+          <div class="divider"></div>
+          <div class="order-total-row"><span class="text-muted">Sous-total</span><span class="fw-600" id="orderSubtotal">0 FCFA</span></div>
+          <div class="order-total-row"><span class="text-muted">Livraison</span><span class="fw-600" id="orderShipping">2 000 FCFA</span></div>
+          <div class="order-total-row order-grand-total"><span class="fw-800 fs-5">TOTAL</span><span class="fw-800 fs-5" id="orderGrandTotal">0 FCFA</span></div>
+          <button class="btn-whatsapp" id="placeOrderBtn" onclick="placeOrder()">📱 Commander via WhatsApp</button>
+          <p class="text-muted text-center mt-3" style="font-size:12px;">Vous serez redirigé sur WhatsApp pour confirmer et payer votre commande.</p>
+          <div class="text-center mt-2"><span class="pay-badge pay-wave">Wave</span><span class="pay-badge pay-orange">Orange Money</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ACCOUNT ======= -->
+<div id="page-account" class="page-section d-none">
+  <div class="shop-banner"><div class="container"><h1>👤 Mon Compte</h1></div></div>
+  <div class="container py-5">
+    <div id="accountLoginForm" class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="auth-card">
+          <h4 class="text-center fw-800 text-dark-blue mb-4">Bienvenue sur 2KT-TEXTILLE</h4>
+          <div class="auth-tabs mb-4">
+            <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Se connecter</button>
+            <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">S'inscrire</button>
+          </div>
+          <div id="loginPanel">
+            <div class="mb-3"><label class="form-label-2kt">Email</label><input class="form-control-2kt" type="email" id="loginEmail" placeholder="votre@email.com"></div>
+            <div class="mb-4"><label class="form-label-2kt">Mot de passe</label><input class="form-control-2kt" type="password" id="loginPass" placeholder="••••••••"></div>
+            <button class="btn-2kt w-100" onclick="loginUser()">Se connecter →</button>
+          </div>
+          <div id="registerPanel" style="display:none;">
+            <div class="row g-3 mb-3">
+              <div class="col-6"><label class="form-label-2kt">Prénom</label><input class="form-control-2kt" id="regFirst" placeholder="Prénom"></div>
+              <div class="col-6"><label class="form-label-2kt">Nom</label><input class="form-control-2kt" id="regLast" placeholder="Nom"></div>
+            </div>
+            <div class="mb-3"><label class="form-label-2kt">Email</label><input class="form-control-2kt" type="email" id="regEmail" placeholder="votre@email.com"></div>
+            <div class="mb-3"><label class="form-label-2kt">Téléphone</label><input class="form-control-2kt" type="tel" id="regPhone" placeholder="+221 XX XXX XX XX"></div>
+            <div class="mb-4"><label class="form-label-2kt">Mot de passe</label><input class="form-control-2kt" type="password" id="regPass" placeholder="Minimum 8 caractères"></div>
+            <button class="btn-2kt w-100" onclick="registerUser()">Créer mon compte →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="accountDashboard" class="d-none">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="checkout-card text-center">
+            <div style="font-size:60px;margin-bottom:16px;">👤</div>
+            <h5 class="fw-800 text-dark-blue" id="accountName">Mon Profil</h5>
+            <p class="text-muted" id="accountEmail"></p>
+            <div class="divider"></div>
+            <button class="btn-outline-2kt w-100 mb-2" onclick="showPage('wishlist')">♡ Mes favoris</button>
+            <button class="btn-2kt w-100 mt-2" onclick="logoutUser()" style="background:var(--rouge);box-shadow:none;">Se déconnecter</button>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <div class="checkout-card">
+            <h5 class="fw-800 text-dark-blue mb-4">📦 Mes dernières commandes</h5>
+            <div id="myOrdersList"><p class="text-muted">Chargement...</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ABOUT ======= -->
+<div id="page-about" class="page-section d-none">
+  <div class="shop-banner"><div class="container"><h1>À Propos de 2KT-TEXTILLE</h1></div></div>
+  <div class="container py-5">
+    <div class="row g-5 align-items-center mb-5">
+      <div class="col-lg-6">
+        <h2 class="section-title mb-2">Notre Histoire</h2>
+        <div class="section-divider"></div>
+        <p class="text-muted mb-4" style="line-height:1.9;">2KT-TEXTILLE est née de la passion pour le tissu africain et la volonté de rendre la mode africaine accessible à tous les Sénégalais. Notre boutique propose une sélection soigneuse de tissus et vêtements authentiques.</p>
+        <p class="text-muted mb-4" style="line-height:1.9;">Notre mission : vous offrir la meilleure expérience d'achat en ligne avec des paiements adaptés (Wave, Orange Money) et un service client réactif via WhatsApp.</p>
+        <a href="https://wa.me/221784609242" class="btn-2kt text-decoration-none" target="_blank">💬 Contactez-nous</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6"><div class="about-value-card"><div class="about-value-icon">🏆</div><h5>Qualité</h5><p>Produits sélectionnés avec soin</p></div></div>
+          <div class="col-6"><div class="about-value-card"><div class="about-value-icon">⚡</div><h5>Rapidité</h5><p>Livraison express au Sénégal</p></div></div>
+          <div class="col-6"><div class="about-value-card"><div class="about-value-icon">🔒</div><h5>Sécurité</h5><p>Paiements sécurisés</p></div></div>
+          <div class="col-6"><div class="about-value-card"><div class="about-value-icon">💬</div><h5>Support</h5><p>Aide 24/7 via WhatsApp</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="promo-section rounded-4 py-5 px-4">
+      <div class="row text-center text-white g-4">
+        <div class="col-6 col-md-3"><div style="font-size:40px;font-weight:900;">500+</div><div>Produits</div></div>
+        <div class="col-6 col-md-3"><div style="font-size:40px;font-weight:900;">2K+</div><div>Clients</div></div>
+        <div class="col-6 col-md-3"><div style="font-size:40px;font-weight:900;">6</div><div>Catégories</div></div>
+        <div class="col-6 col-md-3"><div style="font-size:40px;font-weight:900;">98%</div><div>Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= CONTACT ======= -->
+<div id="page-contact" class="page-section d-none">
+  <div class="shop-banner"><div class="container"><h1>Contactez-nous</h1></div></div>
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="contact-info-card">
+          <h4>Parlons ensemble! 👋</h4>
+          <div class="contact-item-row"><div class="contact-icon">📱</div><div><h6>WhatsApp</h6><p>+221 78 460 92 42</p></div></div>
+          <div class="contact-item-row"><div class="contact-icon">📧</div><div><h6>Email</h6><p>contact@2kt-textille.sn</p></div></div>
+          <div class="contact-item-row"><div class="contact-icon">📍</div><div><h6>Adresse</h6><p>Dakar, Sénégal</p></div></div>
+          <div class="contact-item-row"><div class="contact-icon">🕐</div><div><h6>Horaires</h6><p>Lun-Sam: 8h à 20h</p></div></div>
+          <a href="https://wa.me/221784609242?text=Bonjour 2KT-TEXTILLE!" class="btn-whatsapp text-decoration-none d-block text-center mt-4" target="_blank">💬 Ouvrir WhatsApp</a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="checkout-card">
+          <h5 class="fw-800 text-dark-blue mb-4">Envoyez-nous un message</h5>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label-2kt">Nom *</label><input class="form-control-2kt" id="contactNom" placeholder="Votre nom"></div>
+            <div class="col-md-6"><label class="form-label-2kt">Email</label><input class="form-control-2kt" type="email" id="contactEmail" placeholder="votre@email.com"></div>
+            <div class="col-12"><label class="form-label-2kt">Sujet</label><input class="form-control-2kt" id="contactSujet" placeholder="Objet de votre message"></div>
+            <div class="col-12"><label class="form-label-2kt">Message *</label><textarea class="form-control-2kt" id="contactMessage" rows="5" placeholder="Votre message..."></textarea></div>
+            <div class="col-12"><button class="btn-2kt" onclick="sendContactViaWA()">📱 Envoyer via WhatsApp</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- TOAST -->
+<div class="toast-container-custom" id="toastContainer"></div>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/221784609242" class="floating-wa" target="_blank" title="WhatsApp">💬</a>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="brand-icon" style="background:rgba(255,255,255,0.15);">2K</div>
+          <div><div class="brand-name" style="color:#fff;">2KT-TEXTILLE</div><div class="brand-sub">Mode Africaine</div></div>
+        </div>
+        <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.8;">Votre boutique de référence pour les tissus et vêtements africains authentiques au Sénégal.</p>
+        <div class="mt-3">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">ig</a>
+          <a href="https://wa.me/221784609242" class="social-btn" target="_blank">💬</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <h5>Navigation</h5>
+        <a class="footer-link" onclick="showPage('home')">Accueil</a>
+        <a class="footer-link" onclick="showPage('shop')">Boutique</a>
+        <a class="footer-link" onclick="showPage('about')">À propos</a>
+        <a class="footer-link" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="col-6 col-md-3">
+        <h5>Catégories</h5>
+        <div id="footerCats"></div>
+      </div>
+      <div class="col-md-3">
+        <h5>Paiements acceptés</h5>
+        <div class="mb-3"><span class="pay-badge pay-wave d-inline-block mb-2">💙 Wave</span><br><span class="pay-badge pay-orange d-inline-block">🟠 Orange Money</span></div>
+        <h5 class="mt-3">Contact</h5>
+        <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.8;">📱 +221 78 460 92 42<br>📍 Dakar, Sénégal<br>🕐 Lun-Sam: 8h-20h</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><div class="d-flex justify-content-between flex-wrap gap-2"><span>© 2025 2KT-TEXTILLE. Tous droits réservés. 🇸🇳</span><span>Fait avec ❤️ au Sénégal</span></div></div></div>
+</footer>
+
+<style>
+.floating-wa{position:fixed;bottom:28px;right:28px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,0.5);z-index:999;text-decoration:none;transition:all .3s;animation:pulse 2s infinite;}
+.floating-wa:hover{transform:scale(1.15);background:#128C7E;color:#fff;}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5)}50%{box-shadow:0 4px 30px rgba(37,211,102,0.8)}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+function goCheckout(){
+  const offcanvas=document.getElementById('cartOffcanvas');
+  if(offcanvas){bootstrap.Offcanvas.getInstance(offcanvas)?.hide();}
+  setTimeout(()=>showPage('checkout'),300);
+}
+function sendContactViaWA(){
+  const nom=document.getElementById('contactNom')?.value||'';
+  const email=document.getElementById('contactEmail')?.value||'';
+  const sujet=document.getElementById('contactSujet')?.value||'';
+  const msg=document.getElementById('contactMessage')?.value||'';
+  if(!nom||!msg){toast('Remplissez le nom et le message','warning');return;}
+  const text=`*Message - 2KT-TEXTILLE*\n\n👤 ${nom}\n📧 ${email}\n📌 ${sujet}\n\n💬 ${msg}`;
+  window.open(`https://wa.me/221784609242?text=${encodeURIComponent(text)}`,'_blank');
+}
+// Populate dropdown nav cats
+function updateNavDropdown(){
+  const el=document.getElementById('navDropdownCats');
+  if(!el||!state.categories.length)return;
+  el.innerHTML='<li><a class="dropdown-item" href="#" onclick="showPage(\'shop\')">🛍️ Tout voir</a></li><li><hr class="dropdown-divider"></li>'+
+    state.categories.map(c=>`<li><a class="dropdown-item" href="#" onclick="filterByCategory(${c.id},'${c.nom}')">${catEmojis[c.slug]||'🧵'} ${c.nom}</a></li>`).join('');
+}
+const origLoadCats=loadCategories;
+</script>
+</body>
+</html>
