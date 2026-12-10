@@ -183,9 +183,7 @@ CREATE TABLE `parametres` (
 -- DONNÉES INITIALES
 -- =============================================
 
--- Admin par défaut (mot de passe: admin2kt2025)
-INSERT INTO `admins` (`nom`, `email`, `mot_de_passe`, `role`) VALUES
-('Admin 2KT', 'admin@2kt-textille.sn', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'super_admin');
+-- Aucun administrateur n'est créé par défaut : voir la section « Compte administrateur » du README.
 
 -- Catégories
 INSERT INTO `categories` (`nom`, `slug`, `description`, `ordre`) VALUES
