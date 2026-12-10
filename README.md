@@ -1,98 +1,94 @@
-# 2KT-TEXTILLE - Guide d'Installation
+<h1 align="center">🧵 2KT Textile</h1>
 
-## Structure du Projet
+<p align="center"><em>Boutique en ligne de tissus et de mode africaine : catalogue, panier et commande par WhatsApp</em></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/statut-prototype%20fonctionnel-2F7BFF?style=for-the-badge" alt="Statut : prototype fonctionnel">
+  <img src="https://img.shields.io/badge/PHP-PDO-1E2A4A?style=for-the-badge&logo=php&logoColor=FFFFFF" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-1E2A4A?style=for-the-badge&logo=mysql&logoColor=FFFFFF" alt="MySQL">
+  <img src="https://img.shields.io/badge/Bootstrap-5-1E2A4A?style=for-the-badge&logo=bootstrap&logoColor=FFFFFF" alt="Bootstrap 5">
+  <img src="https://img.shields.io/badge/licence-MIT-1E2A4A?style=for-the-badge" alt="Licence MIT">
+</p>
+
+## 📸 Aperçu
+
+<p align="center"><img src="docs/captures/accueil.png" alt="Page d'accueil de la boutique 2KT Textile" width="100%"></p>
+
+## 📖 Présentation
+
+Site e-commerce pour un vendeur de tissus (wax, bazin) et de vêtements africains à Dakar. Le client parcourt le catalogue, remplit son panier, puis la commande est transmise par **WhatsApp** avec le détail des articles. Le paiement se fait par **Wave** ou **Orange Money**, avec des instructions affichées sur le site.
+
+## 🎯 Objectifs du projet
+
+- Donner une vitrine en ligne à un commerce de tissus
+- Utiliser **WhatsApp**, le canal de vente le plus courant au Sénégal, comme tunnel de commande
+- Mettre en pratique une **API PHP** reliée à une base **MySQL**
+
+## ✨ Fonctionnalités principales
+
+- Catalogue avec filtres (catégorie, prix, note) et fiche produit (couleurs, tailles, avis)
+- Panier en temps réel et formulaire de commande
+- Message WhatsApp de commande généré automatiquement
+- Liste de favoris, inscription et connexion client, historique des commandes
+- Interface responsive (mobile, tablette, ordinateur)
+- API REST en PHP (`php/api.php`) avec PDO et mots de passe hachés
+
+## 🛠️ Technologies
+
+HTML5 · CSS3 · Bootstrap 5 · JavaScript · PHP (PDO) · MySQL
+
+## 🗂️ Structure
+
 ```
-2kt-textille/
-├── index.html          ← Page principale (frontend)
-├── database.sql        ← Base de données MySQL
-├── css/
-│   └── style.css       ← Styles (Bootstrap + personnalisé)
-├── js/
-│   └── app.js          ← Logique JavaScript complète
-├── php/
-│   └── api.php         ← API PHP (commandes, produits, auth)
-├── includes/
-│   └── config.php      ← Configuration DB & fonctions
-└── images/             ← Dossier pour images produits
+├── index.html          page principale
+├── css/style.css       styles
+├── js/app.js           logique du site (catalogue, panier, commande)
+├── php/api.php         API (produits, commandes, authentification)
+├── includes/config.php connexion à la base et fonctions communes
+├── database.sql        création des tables et données d'exemple
+└── images/             images des produits
 ```
 
-## Installation
+## ⚙️ Installation (XAMPP)
 
-### 1. Prérequis
-- PHP 7.4+ ou 8.x
-- MySQL 5.7+ ou MariaDB
-- Serveur web: Apache (XAMPP/WAMP) ou Nginx
-
-### 2. Base de données
-```sql
--- Dans phpMyAdmin ou MySQL CLI:
-SOURCE database.sql;
+```bash
+git clone https://github.com/ndiayedjibyew2/2kt-textile-ecommerce.git
 ```
 
-### 3. Configuration
-Éditer `includes/config.php`:
+1. Copiez le dossier dans `C:\xampp\htdocs\2kt-textile`.
+2. Démarrez **Apache** et **MySQL** dans XAMPP.
+3. Dans phpMyAdmin, importez `database.sql`.
+4. Si besoin, adaptez les identifiants de la base dans `includes/config.php`. En local, XAMPP utilise `root` sans mot de passe.
+5. Ouvrez http://localhost/2kt-textile/.
+
+## 🧭 Utilisation
+
+1. Parcourez la boutique et filtrez par catégorie.
+2. Ajoutez des articles au panier, puis cliquez sur **Commander**.
+3. Le site ouvre WhatsApp avec le récapitulatif de la commande, prêt à être envoyé.
+
+## 🔐 Compte administrateur
+
+Le script SQL ne crée **aucun** administrateur par défaut, pour des raisons de sécurité. Pour en créer un en local :
+
 ```php
-define('DB_HOST', 'localhost');
-define('DB_NAME', '2kt_textille');
-define('DB_USER', 'votre_user');
-define('DB_PASS', 'votre_mot_de_passe');
-define('SITE_URL', 'http://votre-domaine.com');
+<?php echo password_hash('VotreMotDePasseSolide', PASSWORD_DEFAULT);
 ```
 
-### 4. Déployer
-Copier tout le dossier dans:
-- XAMPP: `C:/xampp/htdocs/2kt-textille/`
-- Ubuntu/VPS: `/var/www/html/2kt-textille/`
+Exécutez ce code PHP une fois, puis insérez le hachage obtenu dans la table `admins` depuis phpMyAdmin.
 
-### 5. Accéder au site
-- Frontend: `http://localhost/2kt-textille/`
-- Admin BD: `http://localhost/phpmyadmin`
+## 🗺️ Améliorations prévues
 
-## Fonctionnalités Incluses
+- [ ] Espace administrateur (produits, commandes, stock)
+- [ ] Paiement mobile confirmé automatiquement
+- [ ] Mise en ligne
 
-### Frontend (HTML/CSS/Bootstrap/JS)
-- ✅ Page d'accueil avec Hero animé
-- ✅ Catalogue produits avec filtres (catégorie, prix, note)
-- ✅ Page détail produit avec couleurs, tailles, avis
-- ✅ Panier en temps réel (offcanvas Bootstrap)
-- ✅ Checkout complet avec formulaire
-- ✅ Redirection commande sur WhatsApp +221784609242
-- ✅ Paiement Wave & Orange Money (instructions)
-- ✅ Liste de favoris (wishlist)
-- ✅ Inscription / Connexion client
-- ✅ Historique commandes
-- ✅ Page À propos, Contact
-- ✅ Newsletter
-- ✅ Bouton WhatsApp flottant
-- ✅ 100% Responsive (Mobile, Tablette, Desktop)
+## 📄 Licence
 
-### Backend (PHP)
-- ✅ API REST complète (php/api.php)
-- ✅ Authentification sécurisée (PDO + password_hash)
-- ✅ Génération message WhatsApp automatique
-- ✅ Gestion stock automatique
-- ✅ Historique commandes en DB
+Projet sous licence [MIT](LICENSE).
 
-### Base de Données (MySQL)
-- ✅ Tables: categories, produits, clients, commandes, lignes_commande
-- ✅ Tables: avis, wishlist, panier, admins, promotions, newsletter
-- ✅ Données d'exemple incluses (8 produits, 6 catégories)
+## 👤 Auteur
 
-## Paiements
-- **Wave**: Instructions step-by-step + numéro +221784609242
-- **Orange Money**: Instructions (#144#) + numéro +221784609242
-- **WhatsApp**: Redirection automatique avec détails commande
+**Djiby Ndiaye**, étudiant en Licence 3 IAGE (Informatique Appliquée à la Gestion des Entreprises), ISI Keur Massar, Dakar
 
-## Personnalisation
-- Changer le logo: Modifier `brand-icon` dans index.html
-- Modifier les couleurs: Variables CSS dans `css/style.css` (:root)
-- Ajouter produits: Via phpMyAdmin ou créer panel admin
-- Modifier WhatsApp: Changer `WA_NUMBER` dans js/app.js
-
-## Admin (à créer)
-Accès DB par défaut:
-- Email: admin@2kt-textille.sn
-- Mot de passe: admin2kt2025
-
-## Support
-WhatsApp: +221 78 460 92 42
+[LinkedIn](https://www.linkedin.com/in/djiby-ndiaye-6b829a224/) · [GitHub](https://github.com/ndiayedjibyew2)

@@ -1,0 +1,25 @@
+# ---- Secrets : ne jamais versionner ----
+.env
+.env.*
+!.env.example
+config.local.php
+
+# ---- Dépendances ----
+/vendor/
+/node_modules/
+
+# ---- Fichiers générés ----
+/storage/logs/*
+/storage/cache/*
+*.log
+*.sql.gz
+/uploads/*
+!/uploads/.gitkeep
+
+# ---- Système et éditeurs ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
